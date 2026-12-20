@@ -22,15 +22,26 @@ const customerForm = document.querySelector('#customer-form');
 
 customerForm.addEventListener('submit', (event) => {
   event.preventDefault();
+  const formStatus = document.querySelector('#form-status');
+  const submitButton = customerForm.querySelector('.form-submit');
   const formData = new FormData(customerForm);
-  const subject = `Coffee World message from ${formData.get('name')}`;
-  const body = [
-    `Customer name: ${formData.get('name')}`,
-    `Phone number: ${formData.get('phone')}`,
-    '',
-    'Message:',
-    formData.get('message'),
-  ].join('\n');
-  const emailLink = `mailto:fathimaanam2006@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  window.location.href = emailLink;
+
+  formStatus.textContent = 'Sending your message…';
+  submitButton.disabled = true;
+
+  fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData })
+    .then(async (response) => {
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Unable to send your message right now.');
+      }
+      customerForm.reset();
+      formStatus.textContent = 'Thank you! Your message has been sent to Coffee World.';
+    })
+    .catch((error) => {
+      formStatus.textContent = `${error.message} Please try again or email fathimaanam2006@gmail.com.`;
+    })
+    .finally(() => {
+      submitButton.disabled = false;
+    });
 });

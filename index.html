@@ -54,6 +54,9 @@
 
     <section class="contact-section" id="contact"><div class="contact-text"><p class="eyebrow light">Your table is waiting</p><h2>Find us in<br><i>Kakamunai.</i></h2><p>Come by for a cup, a catch-up, or simply a change of pace. We can’t wait to welcome you.</p><a class="button button-light" href="https://maps.google.com/?q=Kakamunai-06%2C+Kinniya" target="_blank" rel="noopener">Get directions <span>↗</span></a></div><div class="contact-details"><div class="contact-item"><span class="contact-label">Come visit</span><address>Kakamunai-06,<br>Kinniya</address></div><div class="contact-item"><span class="contact-label">Give us a call</span><a href="tel:+94757560609">075 756 0609</a></div><div class="contact-item"><span class="contact-label">Write to us</span><a href="mailto:fathimaanam2006@gmail.com">fathimaanam2006@gmail.com</a></div><div class="contact-hours"><span class="contact-label">A little note</span><p>For today’s menu and opening hours, give us a call or drop us an email.</p></div></div>
       <form class="customer-form" id="customer-form">
+        <input type="hidden" name="access_key" value="92b5b1b8-c256-4311-b0a8-f6ef610a7cb0">
+        <input type="hidden" name="subject" value="New Coffee World customer message">
+        <input type="checkbox" name="botcheck" class="botcheck" tabindex="-1" autocomplete="off">
         <div class="form-heading"><p class="eyebrow light">We’d love to hear from you</p><h3>Send us a message</h3></div>
         <div class="form-fields">
           <label for="customer-name">Your name<input id="customer-name" name="name" type="text" placeholder="Name" autocomplete="name" required></label>
@@ -61,7 +64,7 @@
           <label class="message-field" for="customer-message">Message<textarea id="customer-message" name="message" rows="3" placeholder="How can we help?" required></textarea></label>
         </div>
         <button class="button button-light form-submit" type="submit">Send your message <span>↗</span></button>
-        <p class="form-note">Your email app will open with your message ready to send.</p>
+        <p class="form-note" id="form-status" role="status" aria-live="polite">Your message will be sent securely to Coffee World.</p>
       </form>
     </section>
   </main>
